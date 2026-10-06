@@ -12,6 +12,7 @@ import com.example.StyleSync.repository.OrderRepository;
 import com.example.StyleSync.repository.ProductRepository;
 import com.example.StyleSync.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +36,7 @@ public class OrderServiceImpl implements OrderService {
         this.productRepository = productRepository;
     }
 
+    @Transactional
     @Override
     public OrderResponse placeOrder(OrderRequest orderRequest, String email) {
         User user = userRepository.findUserByEmail(email)
