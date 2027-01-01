@@ -38,12 +38,33 @@ Password: Admin@123
 This account is created automatically on first run.  
 Please change the password after login.
 
-## Database configuration
+## Database & configuration
+Create and empty database name 'stylesync' - or change the name to your likings, but remember to change it everywhere;
+
+    CREATE DATABASE stylesync;
+
+Tables are created automatically on first run;
+
 Update `application.properties`:
  - spring.datasource.url=jdbc:mysql://localhost:3306/stylesync
- - spring.datasource.username=root
- - spring.datasource.password=root
+ - spring.datasource.username=${DB_USERNAME}
+ - spring.datasource.password=${DB_PASSWORD}
  - spring.jpa.hibernate.ddl-auto=create (Use ``create`` for first run to generate tables, then switch to ``update`` for development changes. **For production**, set to ``none``.)
+
+ - app.jwtSecret =${JWT_SECRET}
+
+The app reads its secrets from environment variables, so nothing sensitive is stored in the repo.
+
+`In IntelliJ: Run -> Edit Configurations -> Environment variables.` From a terminal, export them in the same shell before running `mvn spring-boot:run`.
+
+Example on how it should look:
+
+    `DB_PASSWORD=your-password;DB_USERNAME=your-username;JWT_SECRET=your-new-secret`
+
+## Obtaining the secret jwt
+
+- Open `git bash` and run `openssl rand -base64 48`
+- Copy it and paste it in your `Environment variables`
 
 # Installation
 
